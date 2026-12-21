@@ -13,11 +13,13 @@
   home.stateVersion = "26.11"; # Ajuste para a sua versão
 
   home.packages = with pkgs; [
-    fish
     nil
     azahar
     p7zip
     thunderbird
+    mpv
+    keepassxc
+    obs-studio
   ];
 
   programs.git = {
