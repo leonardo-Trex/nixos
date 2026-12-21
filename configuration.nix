@@ -1,10 +1,12 @@
 { config, pkgs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+    ./nixos/fonts.nix
+    ./nixos/docker.nix
+  ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -34,10 +36,11 @@
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "br";
-    variant = "nodeadkeys";
+    variant = "";
+    model = "abnt2";
   };
 
-  console.keyMap = "br-abnt2";
+  console.useXkbConfig = true;
 
   services.printing.enable = true;
 
@@ -51,35 +54,46 @@
     # jack.enable = true;
   };
 
+  security.sudo.enable = true;
+
   # services.libinput.enable = true;
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   users.users."leon" = {
     isNormalUser = true;
     description = "Leonardo";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
     packages = with pkgs; [
       kdePackages.kate
       fastfetch
-    #  thunderbird
+      #  thunderbird
     ];
+    shell = pkgs.fish;
   };
 
   programs.firefox.enable = true;
+  programs.fish.enable = true;
 
   nixpkgs.config.allowUnfree = true;
 
-   environment.systemPackages = with pkgs; [
-     vim 
-     wget
-     git
-   ];
+  environment.systemPackages = with pkgs; [
+    vim
+    wget
+    git
+    man-pages
+    man-pages-posix
+  ];
 
   # programs.mtr.enable = true;
   # programs.gnupg.agent = {
   #   enable = true;
   #   enableSSHSupport = true;
   # };
-
 
   # services.openssh.enable = true;
 
@@ -93,6 +107,13 @@
   # (/run/current-system/configuration.nix). This is useful in case you
   # accidentally delete configuration.nix.
   # system.copySystemConfiguration = true;
+
+   documentation = {
+    enable = true;
+    man.enable = true;
+    dev.enable = true; # Inclui manuais das seções 2 e 3 (devdoc) dos pacotes instalados
+    man.generateCaches = true; # Opcional: permite usar `man -k` / `apropos`
+  };
 
   system.stateVersion = "26.11"; # Did you read the comment?
 
