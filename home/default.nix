@@ -6,6 +6,7 @@
     ./fish.nix
     ./kitty.nix
     ./emacs.nix
+    ./kakoune.nix
   ];
 
   home.username = "leon";
@@ -16,10 +17,11 @@
     nil
     azahar
     p7zip
-    thunderbird
     mpv
     keepassxc
     obs-studio
+    wl-clipboard
+    antigravity-cli
   ];
 
   programs.git = {
@@ -29,12 +31,11 @@
   };
 
   programs.micro = {
-  enable = true;
-  settings = {
-    colorscheme = "simple";
+    enable = true;
+    settings = {
+      colorscheme = "simple";
+    };
   };
-};
-
 
   programs.home-manager.enable = true;
 }

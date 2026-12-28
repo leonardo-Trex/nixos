@@ -1,4 +1,9 @@
-{ pkgs, lib, config, ... }:
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
 
 {
 
@@ -47,6 +52,10 @@
       };
       directory = {
         truncation_length = 3;
+      };
+      nix_shell = {
+        impure_msg = "";
+        format = "via [$symbol($name)]($style) ";
       };
     };
   };

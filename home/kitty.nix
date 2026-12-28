@@ -10,7 +10,7 @@
 
     font = {
       name = "IntoneMono Nerd Font";
-      size = 16;
+      size = 18;
     };
 
     settings = {

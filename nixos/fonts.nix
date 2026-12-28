@@ -13,7 +13,10 @@
     fontconfig = {
       enable = true;
       defaultFonts = {
-        monospace = [ "IntoneMono Nerd Font" "Symbols Nerd Font Mono" ];
+        monospace = [
+          "IntoneMono Nerd Font"
+          "Symbols Nerd Font Mono"
+        ];
       };
     };
   };
