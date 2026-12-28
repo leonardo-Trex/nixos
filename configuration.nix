@@ -82,13 +82,13 @@
   nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs; [
-    vim
     wget
     git
     man-pages
     man-pages-posix
   ];
 
+  environment.variables.EDITOR = "kak";
   # programs.mtr.enable = true;
   # programs.gnupg.agent = {
   #   enable = true;
@@ -108,7 +108,7 @@
   # accidentally delete configuration.nix.
   # system.copySystemConfiguration = true;
 
-   documentation = {
+  documentation = {
     enable = true;
     man.enable = true;
     dev.enable = true; # Inclui manuais das seções 2 e 3 (devdoc) dos pacotes instalados

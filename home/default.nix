@@ -31,12 +31,12 @@
     settings.user.email = "leo.mota404@gmail.com";
   };
 
-  programs.micro = {
-    enable = true;
-    settings = {
-      colorscheme = "simple";
-    };
-  };
+  #programs.micro = {
+  #  enable = true;
+  #  settings = {
+  #    colorscheme = "simple";
+  #  };
+  #};
 
   programs.home-manager.enable = true;
 }
