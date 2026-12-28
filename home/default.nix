@@ -22,6 +22,7 @@
     obs-studio
     wl-clipboard
     antigravity-cli
+    localsend
   ];
 
   programs.git = {
