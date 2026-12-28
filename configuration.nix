@@ -71,7 +71,6 @@
     packages = with pkgs; [
       kdePackages.kate
       fastfetch
-      #  thunderbird
     ];
     shell = pkgs.fish;
   };
@@ -84,6 +83,7 @@
   environment.systemPackages = with pkgs; [
     wget
     git
+    btop
     man-pages
     man-pages-posix
   ];
