@@ -112,9 +112,8 @@
     enable = true;
     man.enable = true;
     dev.enable = true; # Inclui manuais das seções 2 e 3 (devdoc) dos pacotes instalados
-    man.generateCaches = true; # Opcional: permite usar `man -k` / `apropos`
+    man.cache.enable = true; # Opcional: permite usar `man -k` / `apropos`
   };
-
   system.stateVersion = "26.11"; # Did you read the comment?
 
 }

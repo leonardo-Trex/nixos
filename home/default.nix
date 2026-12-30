@@ -23,6 +23,7 @@
     wl-clipboard
     antigravity-cli
     localsend
+    kdePackages.kdenlive
   ];
 
   programs.git = {
