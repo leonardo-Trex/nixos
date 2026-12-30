@@ -75,5 +75,8 @@
   services.emacs = {
     enable = true;
     client.enable = true;
+    extraOptions = [
+      "--init-directory=${config.xdg.configHome}/emacs"
+    ];
   };
 }
